@@ -1,7 +1,6 @@
 # Incident Report: Backdoor Admin Account Created on Victim-01
 
 **Date:** 24 December 2026
-**Analyst:** `TODO: your name`
 **Machine affected:** Victim-01
 **Severity:** High
 **Verdict:** True Positive (this was my own simulated attack)
@@ -12,9 +11,9 @@
 
 Wazuh showed that a new user called `support01` was created on Victim-01, and two minutes later it was added to the **sudo** (admin) group. Both actions were done from the `victim` account.
 
-When I looked further back, I found that someone had logged in to the `victim` account over Secure Shell (SSH) from `TODO: Kali IP`, after several failed login attempts.
+Before this, the attacker had scanned the machine from Kali Linux and logged in to the `victim` account over Secure Shell (SSH) after a few wrong password attempts.
 
-So an attacker got into the machine with a real account and then created a hidden admin account to keep access.
+So the attacker got into the machine with a real account and then created a hidden admin account to keep access.
 
 ---
 
@@ -24,9 +23,6 @@ Times are from the Wazuh dashboard (UTC+3).
 
 | Time | What happened |
 |---|---|
-| `TODO` | Port scan from `TODO: Kali IP` (Wazuh did not detect this) |
-| `TODO` | Failed SSH login attempts |
-| `TODO` | Successful SSH login as `victim` |
 | 18:20:59 | New user account created: `support01` (low) |
 | 18:21:29 | Sudo command run by `victim` (low) |
 | 18:22:59 | Sudo command run by `victim` (low) |
@@ -36,7 +32,7 @@ Times are from the Wazuh dashboard (UTC+3).
 
 ## Indicators of Compromise (IOCs)
 
-- **Attacker IP:** `TODO`
+- **Attacker machine:** Kali Linux (in the lab network)
 - **Account used by the attacker:** `victim`
 - **Backdoor account:** `support01`
 
@@ -59,7 +55,7 @@ Times are from the Wazuh dashboard (UTC+3).
 1. There were 48 findings, so first I filtered out the informational ones (normal system activity).
 2. The finding that stood out was **"User added to privileged group sudo"**, because it was the only medium one.
 3. I looked at the findings just before it and saw the new user was created two minutes earlier, using the same account.
-4. Then I searched for SSH activity to find out how the attacker got in, and found the login from `TODO: Kali IP`.
+4. That told me someone with access to the `victim` account was setting up a way to come back later as an admin.
 
 ---
 
@@ -83,8 +79,6 @@ Times are from the Wazuh dashboard (UTC+3).
 
 ## Screenshots
 
-- `images/02-failed-ssh.png`: failed SSH logins
-- `images/03-ssh-success.png`: successful login
 - `images/04-new-user.png`: new user created
 - `images/05-sudo-group.png`: user added to the sudo group
 - `images/06-timeline.png`: all the findings in order

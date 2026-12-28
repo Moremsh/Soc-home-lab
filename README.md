@@ -14,11 +14,11 @@ I used **Wazuh 5.0** as the SIEM, an Ubuntu server as the victim, and Kali Linux
 
 I ran three virtual machines in VMware Workstation on my Windows laptop. They were all connected to the same NAT network, so they could reach each other.
 
-| Machine | OS | What it does | IP |
-|---|---|---|---|
-| Wazuh Server | Ubuntu Server 26.04 | Runs Wazuh (collects logs and shows alerts) | `TODO` |
-| Victim-01 | Ubuntu Server `TODO` | The machine I attacked. Runs the Wazuh agent | `TODO` |
-| Kali Linux | Kali `TODO` | The attacker | `TODO` |
+| Machine | OS | What it does |
+|---|---|---|
+| Wazuh Server | Ubuntu Server 26.04 | Runs Wazuh (collects logs and shows alerts) |
+| Victim-01 | Ubuntu Server | The machine I attacked. Runs the Wazuh agent |
+| Kali Linux | Kali Linux | The attacker |
 
 I opened the Wazuh dashboard from my Windows browser and managed the servers over Secure Shell (SSH) from Windows Terminal.
 
@@ -57,9 +57,8 @@ From Kali, I did these steps in order:
 | Step | Detected? | Wazuh finding |
 |---|---|---|
 | Port scan | No | n/a |
-| Failed SSH logins | `TODO` | `TODO` |
-| Successful SSH login | `TODO` | `TODO` |
 | New user created | Yes | New user account created (low) |
+| Sudo commands | Yes | Sudo command executed - victim (low) |
 | Admin rights given | Yes | User added to privileged group sudo (medium) |
 
 ![Findings](images/06-timeline.png)
@@ -77,7 +76,6 @@ My full investigation is in **[incident-report.md](incident-report.md)**.
 ## Problems I Ran Into
 
 - **VMware wouldn't start the Ubuntu VM.** I had downloaded the ARM version of Ubuntu by mistake. I downloaded the amd64 version and it worked.
-- **The Kali installer failed.** `TODO: what you did to fix it`
 - **The Wazuh install script was "not found".** I typed `curl -s0` (zero) instead of `curl -sO` (capital O), so the script never got saved.
 - **I couldn't copy and paste in the VMware window.** I switched to SSH from Windows Terminal, which made everything easier.
 
@@ -86,7 +84,7 @@ My full investigation is in **[incident-report.md](incident-report.md)**.
 ## What I Learned
 
 - Wazuh didn't detect the port scan, because a scan doesn't leave anything in the victim's logs. To catch it, I'd need a network tool like Suricata.
-- Creating a user was only rated "low". It only looked serious once I connected it with the login and the sudo change. Connecting events like this is a big part of an analyst's job.
+- Creating a user was only rated "low". It only looked serious once I connected it with the sudo change right after. Connecting events like this is a big part of an analyst's job.
 - Most alerts are noise. Filtering them out is the first thing to do.
 - Wazuh 5.0 is quite different from 4.x, so a lot of older tutorials didn't match what I saw.
 
